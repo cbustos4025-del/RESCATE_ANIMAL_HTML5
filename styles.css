@@ -1,0 +1,368 @@
+/* Colores y medidas del sistema */
+:root {
+  --color-primario: #1e3a5f;
+  --color-primario-hover: #142842;
+  --color-acento: #2b547e;
+  --color-secundario: #e6ecf2;
+  --color-secundario-hover: #d4e0ec;
+  --color-claro-1: #dbe8f5;
+  --color-claro-2: #edf2f7;
+
+  --color-exito: #17633c;
+  --color-exito-bg: #e1f4e8;
+  --color-advertencia: #825200;
+  --color-advertencia-bg: #fff0ce;
+  --color-peligro: #a52b36;
+  --color-peligro-bg: #fbe7e8;
+  --color-peligro-hover: #7d1d27;
+
+  --fondo-pagina: #f2f5f8;
+  --fondo-superficie: #ffffff;
+  --texto-principal: #1e2933;
+  --texto-secundario: #4f6272;
+  --borde-suave: #d4dde6;
+  --borde-campo: #aabbc9;
+  --foco-anillo: #bf801e;
+
+  --radio-sm: 7px;
+  --radio-md: 12px;
+  --radio-pill: 999px;
+  --sombra-card: 0 6px 18px rgba(30, 58, 95, 0.08);
+  --transicion: 0.2s ease;
+}
+
+/* 2. Regla general de modelo de cajas y tipografía base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  background-color: var(--fondo-pagina);
+  color: var(--texto-principal);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 1.25rem;
+  color: var(--color-primario);
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+/* 3. Contenedor y estructura general */
+.contenedor {
+  width: min(92%, 1120px);
+  margin-inline: auto;
+}
+
+.cabecera {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-acento) 100%);
+  color: var(--fondo-superficie);
+  box-shadow: 0 3px 10px rgba(20, 40, 66, 0.16);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 18px;
+}
+
+.identidad-marca .marca {
+  display: inline-block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--fondo-superficie);
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.identidad-marca .lema {
+  font-style: italic;
+  color: var(--color-claro-1);
+  margin-bottom: 4px;
+}
+
+.identidad-marca .valores {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-secundario);
+  margin-bottom: 4px;
+}
+
+.identidad-marca .subtitulo-sistema {
+  font-size: 0.88rem;
+  color: var(--color-claro-2);
+  margin-bottom: 0;
+}
+
+/* Navegación */
+.nav-principal ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-principal a {
+  display: inline-block;
+  color: var(--fondo-superficie);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border-radius: var(--radio-sm);
+  background-color: rgba(255, 255, 255, 0.08);
+  transition: background-color var(--transicion);
+}
+
+.nav-principal a:hover,
+.nav-principal a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+main {
+  padding-block: 32px;
+}
+
+.encabezado-pagina {
+  margin-bottom: 24px;
+}
+
+.encabezado-pagina p {
+  color: var(--texto-secundario);
+  margin-bottom: 0;
+}
+
+/* 4. Componentes UI reutilizables */
+
+/* Tarjetas (Cards) */
+.card {
+  background-color: var(--fondo-superficie);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-md);
+  padding: 24px;
+  box-shadow: var(--sombra-card);
+  margin-bottom: 22px;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.aviso-destacado {
+  background-color: var(--color-claro-2);
+  border-left: 4px solid var(--color-primario);
+  border-radius: 0 var(--radio-sm) var(--radio-sm) 0;
+  padding: 12px 16px;
+  color: var(--texto-principal);
+  margin-bottom: 18px;
+}
+
+/* Botones */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion), border-color var(--transicion), transform 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primario {
+  background-color: var(--color-primario);
+  color: var(--fondo-superficie);
+}
+
+.btn-primario:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-secundario {
+  background-color: var(--color-secundario);
+  color: var(--color-primario);
+  border-color: var(--borde-suave);
+}
+
+.btn-secundario:hover {
+  background-color: var(--color-secundario-hover);
+}
+
+.btn-peligro {
+  background-color: var(--color-peligro);
+  color: var(--fondo-superficie);
+}
+
+.btn-peligro:hover {
+  background-color: var(--color-peligro-hover);
+}
+
+/* Selectores avanzados de accesibilidad para foco visible */
+:is(.btn, .nav-principal a, .identidad-marca .marca):focus-visible {
+  outline: 3px solid var(--foco-anillo);
+  outline-offset: 3px;
+}
+
+/* Badges de estado / urgencia */
+.lista-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radio-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-exito {
+  color: var(--color-exito);
+  background-color: var(--color-exito-bg);
+}
+
+.badge-advertencia {
+  color: var(--color-advertencia);
+  background-color: var(--color-advertencia-bg);
+}
+
+.badge-error {
+  color: var(--color-peligro);
+  background-color: var(--color-peligro-bg);
+}
+
+/* Formularios */
+.fila-formulario {
+  display: flex;
+  gap: 18px;
+}
+
+.fila-formulario > .campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.campo :is(input[type="text"], select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texto-principal);
+  background-color: var(--fondo-superficie);
+  border: 1px solid var(--borde-campo);
+  border-radius: var(--radio-sm);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo :is(input[type="text"], select, textarea):hover {
+  border-color: var(--color-acento);
+}
+
+.campo :is(input[type="text"], select, textarea):focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 4px var(--color-claro-1);
+}
+
+/* Pie de página */
+.pie {
+  background-color: var(--color-claro-2);
+  border-top: 1px solid var(--borde-suave);
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  padding-block: 18px;
+}
+
+.pie p {
+  margin-bottom: 0;
+}
+
+/* 5. Diseño responsive */
+@media (max-width: 767px) {
+  .barra,
+  .nav-principal ul,
+  .fila-formulario {
+    flex-direction: column;
+  }
+
+  .barra {
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .nav-principal a {
+    display: block;
+  }
+
+  .fila-formulario {
+    gap: 0;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .acciones > .btn {
+    flex: 1 1 auto;
+  }
+}
