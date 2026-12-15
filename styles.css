@@ -366,3 +366,176 @@ main {
     flex: 1 1 auto;
   }
 }
+
+/* Complemento para inputs tipo email, radios en badges y tabla */
+.campo input[type="email"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texto-principal);
+  background-color: var(--fondo-superficie);
+  border: 1px solid var(--borde-campo);
+  border-radius: var(--radio-sm);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo input[type="email"]:hover {
+  border-color: var(--color-acento);
+}
+
+.campo input[type="email"]:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 4px var(--color-claro-1);
+}
+
+.lista-badges label.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabla-casos {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--fondo-superficie);
+}
+
+.tabla-casos th,
+.tabla-casos td {
+  padding: 12px 14px;
+  border: 1px solid var(--borde-suave);
+  text-align: left;
+}
+
+.tabla-casos thead th {
+  background-color: var(--color-primario);
+  color: var(--fondo-superficie);
+  font-weight: 600;
+}
+
+.tabla-casos tbody tr:nth-child(even) {
+  background-color: var(--fondo-pagina);
+}
+
+.tabla-casos tbody tr:hover {
+  background-color: var(--color-claro-2);
+}
+
+/* Grid para organizar el Dashboard en escritorio y tablet */
+.grid-dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.grid-dashboard > .card {
+  margin-bottom: 0;
+}
+
+.card-destacada {
+  grid-column: 1 / -1;
+}
+
+/* Asegurar ancho completo y control de desbordamiento en controles */
+form,
+.tabla-contenedor,
+.tabla-casos {
+  max-width: 100%;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo select,
+.campo textarea {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Tablet y pantallas medianas (<= 992px) */
+@media (max-width: 992px) {
+  .contenedor {
+    width: min(94%, 1120px);
+  }
+
+  .grid-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .card-destacada {
+    grid-column: auto;
+  }
+}
+
+/* Móviles (< 768px): menú vertical y ancho completo sin scroll horizontal */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .barra,
+  .nav-principal ul,
+  .fila-formulario {
+    flex-direction: column;
+  }
+
+  .barra {
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .nav-principal ul {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .nav-principal li,
+  .nav-principal a {
+    width: 100%;
+  }
+
+  .nav-principal a {
+    display: block;
+    text-align: left;
+  }
+
+  .fila-formulario {
+    gap: 0;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .acciones {
+    flex-direction: column;
+  }
+
+  .acciones > .btn {
+    width: 100%;
+  }
+
+  .tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabla-casos th,
+  .tabla-casos td {
+    padding: 10px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}

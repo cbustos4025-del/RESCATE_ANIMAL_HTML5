@@ -1,94 +1,82 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Control de Rescate y Adopción - Inicio</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Rescate y Adopción - Inicio</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Encabezado y Logo -->
-  <header class="cabecera">
-    <div class="contenedor barra">
-      <div class="identidad-marca">
-        <a href="index.html" class="marca">Refugio Huellas Amazónicas</a>
-        <p class="lema">«Donde cada vida importa y cada huella encuentra un hogar»</p>
-        <p class="valores">AMOR • RESCATE • PROTECCIÓN • VIDA</p>
-        <p class="subtitulo-sistema">Sistema Web de Control de Rescate y Adopción</p>
-      </div>
+    <!-- Encabezado y Menú principal -->
+    <header class="cabecera">
+        <div class="contenedor barra">
+            <div class="identidad-marca">
+                <a class="marca" href="index.html">Refugio Huellas Amazónicas</a>
+                <p class="lema">«Donde cada vida importa y cada huella encuentra un hogar»</p>
+                <p class="valores">AMOR • RESCATE • PROTECCIÓN • VIDA</p>
+                <p class="subtitulo-sistema">Sistema Web de Control de Rescate y Adopción</p>
+            </div>
 
-      <!-- Menú principal de navegación común -->
-      <nav class="nav-principal" aria-label="Navegación principal">
-        <ul>
-          <li><a href="index.html" aria-current="page">Inicio</a></li>
-          <li><a href="reportar.html">Reportar Rescate</a></li>
-          <li><a href="rescates.html">Casos Registrados</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+            <nav class="nav-principal" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a href="reportar.html">Reportar Rescate</a></li>
+                    <li><a href="rescates.html">Casos Registrados</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-  <!-- Contenido principal -->
-  <main class="contenedor">
-    <section class="encabezado-pagina">
-      <h1>Bienvenido al Dashboard Principal</h1>
-      <p>Design System base y demostración de componentes UI reutilizables.</p>
-    </section>
-
-    <section class="card">
-      <h2>Resumen del Refugio</h2>
-      <p class="aviso-destacado">
-        Este sistema nos ayuda a gestionar de forma eficiente el ingreso, control y adopción de animales rescatados. Nuestra misión es brindar un espacio seguro y conectar a las mascotas con hogares responsables.
-      </p>
-      <div class="acciones">
-        <a href="reportar.html" class="btn btn-primario">Reportar Rescate</a>
-        <a href="rescates.html" class="btn btn-secundario">Ver Casos</a>
-        <button type="button" class="btn btn-peligro">Urgencia Médica</button>
-      </div>
-    </section>
-
-    <!-- Librería de Componentes UI -->
-    <section class="card">
-      <h2>Librería de Componentes UI (Design System)</h2>
-
-      <h3>Estados y Urgencia (Badges)</h3>
-      <div class="lista-badges">
-        <span class="badge badge-exito">Urgencia Baja / Adoptable</span>
-        <span class="badge badge-advertencia">Urgencia Media / En observación</span>
-        <span class="badge badge-error">Urgencia Alta / Crítico</span>
-      </div>
-
-      <h3>Formulario de Prueba</h3>
-      <form action="#" method="post">
-        <div class="fila-formulario">
-          <div class="campo">
-            <label for="codigo-caso">Nombre o código del caso</label>
-            <input type="text" id="codigo-caso" name="codigo-caso" placeholder="Ej. Caso #014 - Amazónico">
-          </div>
-
-          <div class="campo">
-            <label for="nivel-urgencia">Nivel de urgencia</label>
-            <select id="nivel-urgencia" name="nivel-urgencia">
-              <option value="baja">Baja</option>
-              <option value="media">Media</option>
-              <option value="alta">Alta</option>
-            </select>
-          </div>
+    <!-- Contenido principal -->
+    <main class="contenedor">
+        <div class="encabezado-pagina">
+            <h1>Bienvenido al Dashboard Principal</h1>
+            <p>Panel general del refugio para el seguimiento de rescates, atención médica y adopciones.</p>
         </div>
 
-        <div class="acciones">
-          <button type="submit" class="btn btn-primario">Guardar</button>
-          <button type="reset" class="btn btn-secundario">Limpiar</button>
-        </div>
-      </form>
-    </section>
-  </main>
+        <div class="grid-dashboard">
+            <section class="card card-destacada">
+                <h2>Resumen del Refugio</h2>
+                <p class="aviso-destacado">
+                    Monitoreo activo de casos ingresados, urgencias médicas y derivaciones a centros especializados.
+                </p>
+                <article>
+                    <h3>Misión y Gestión</h3>
+                    <p>Este sistema nos ayuda a gestionar de forma eficiente el ingreso, control y adopción de animales rescatados. Nuestra misión es brindar un espacio seguro y conectar a las mascotas con hogares responsables.</p>
+                </article>
 
-  <!-- Derechos de autor -->
-  <footer class="pie">
-    <div class="contenedor">
-      <p>&copy; 2026 Sistema de Rescate y Adopción. Desarrollado por Carlos Bustos.</p>
-    </div>
-  </footer>
+                <div class="acciones">
+                    <a class="btn btn-primario" href="reportar.html">Reportar nuevo rescate</a>
+                    <a class="btn btn-secundario" href="rescates.html">Ver casos registrados</a>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Estado de Urgencias</h2>
+                <div class="lista-badges">
+                    <span class="badge badge-error">Urgencia Alta</span>
+                    <span class="badge badge-advertencia">Observación Media</span>
+                    <span class="badge badge-exito">Estable / Baja</span>
+                </div>
+                <p>Revisa los casos prioritarios y su traslado a atención veterinaria o centros especializados.</p>
+            </section>
+
+            <section class="card">
+                <h2>Acceso Rápido</h2>
+                <p>Registra un nuevo reporte o consulta el historial completo de animales ingresados.</p>
+                <div class="acciones">
+                    <a class="btn btn-primario" href="reportar.html">Ir al formulario</a>
+                    <a class="btn btn-secundario" href="rescates.html">Abrir historial</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Derechos de autor -->
+    <footer class="pie">
+        <div class="contenedor">
+            <p>&copy; 2026 Sistema de Rescate y Adopción. Desarrollado por Carlos Bustos.</p>
+        </div>
+    </footer>
 </body>
 </html>
